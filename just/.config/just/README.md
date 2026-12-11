@@ -15,9 +15,6 @@ global justfile documented below.
   - global npm dependencies
 - `just restore`: Restores your tmux sessions using `tmux-resurrect`
 - `just sync`: Synchronizes your `zk` notes
-- `just note [text]`: Appends a timestamped entry to `$NOTES/JOURNAL.md`,
-  creating today's date heading if missing. Prompts for the text when called
-  without arguments.
 - `just clean`: Performs a quick clean-up of your MacOS system by deleting
   caches, logs, the trash bin and temp files
 
