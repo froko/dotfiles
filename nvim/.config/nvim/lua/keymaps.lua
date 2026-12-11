@@ -61,3 +61,24 @@ vnoremap('<Up>', ":m '<-2<CR>gv=gv")
 -- ── Search and replace ───────────────────────────────────────────────
 
 nnoremap('<Leader>s', ':%s//gI<Left><Left><Left>', { silent = false, desc = 'Search and Replace in file' })
+
+-- ── Multicursor / Tmux navigation ────────────────────────────────────
+-- <C-l> clears built-in multicursors (same namespace the default <C-L>
+-- uses) when any exist, otherwise navigates to the right tmux pane.
+-- Deferred to VimEnter: vim-tmux-navigator's plugin/ file is sourced
+-- after init.lua and would otherwise overwrite this mapping.
+
+local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+
+vim.api.nvim_create_autocmd('VimEnter', {
+  once = true,
+  callback = function()
+    vim.keymap.set('n', '<C-l>', function()
+      if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+        vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+      else
+        vim.cmd('TmuxNavigateRight')
+      end
+    end, { silent = true, desc = 'Remove multicursors or navigate right pane' })
+  end,
+})
