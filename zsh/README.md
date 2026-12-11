@@ -11,6 +11,8 @@ General:
 - `c`: Clear the terminal screen.
 - `t`: Start a new tmux session using `sesh connect`.
 - `v`: Alias for `nvim`, my preferred text editor.
+- `w`: Alias for `workmux`, which manages coding agents in git worktrees and
+  tmux windows.
 - `lg`: Alias for `lazygit`, my preferred git client for the terminal.
 - `dot`: Navigate to the dotfiles directory and open it in `nvim`.
 - `lpath`: Show the current PATH variable.

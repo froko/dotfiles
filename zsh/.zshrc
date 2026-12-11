@@ -162,6 +162,7 @@ alias reload='RELOAD=1 source ~/.zshrc'
 alias c="clear"
 alias t='sesh connect $(sesh list | fzf)'
 alias v="nvim"
+alias w="workmux"
 alias lg="lazygit"
 alias dot="cd $DOTFILES && nvim"
 alias notes="cd $NOTES && zk edit -i"
