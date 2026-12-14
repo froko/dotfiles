@@ -24,7 +24,14 @@ brew-why
 Fetches all remotes, lets you pick a remote branch with fzf (most recently
 updated first, with a log preview) and checks it out in a new
 [workmux](https://github.com/raine/workmux) worktree via `workmux add`. Bound to
-`prefix w r` in [tmux](../tmux/.config/tmux/README.md).
+`prefix R` in [tmux](../tmux/.config/tmux/README.md).
+
+### `workmux-open-worktree`
+
+Lists the workmux worktrees of the current repository (main worktree excluded,
+open ones marked), lets you pick one with fzf and opens it via `workmux open`,
+switching to it if it is already open. Bound to `prefix O` in
+[tmux](../tmux/.config/tmux/README.md).
 
 ### `workspace-init.sh`
 

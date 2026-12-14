@@ -40,10 +40,10 @@ default prefix key:
 - `x`: Kill the current pane (without a confirmation prompt).
 - `E`: Display a popup with yazi (file manager).
 - `G`: Display a popup with lazygit.
-- `w` followed by:
-  - `s`: Toggle the workmux agent sidebar.
-  - `d`: Display a popup with the workmux dashboard (Enter jumps to the selected agent).
-  - `r`: Pick a remote branch and check it out in a new workmux worktree.
+- `w`: Toggle the workmux agent sidebar.
+- `W`: Display a popup with the workmux dashboard (Enter jumps to the selected agent).
+- `R`: Pick a remote branch in a popup and check it out in a new workmux worktree.
+- `O`: Pick an existing workmux worktree in a popup and open it.
 - `T`: Open another tmux session using fzf.
 - `I`: Install plugins.
 - `U`: Update plugins.

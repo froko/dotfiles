@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+# Pick an existing workmux worktree of the current repository with fzf and open
+# it via `workmux open` (switches to it if it is already open).
+# Run from inside a git repository (the tmux binding passes the pane's path).
+
+set -euo pipefail
+
+if ! git rev-parse --git-dir >/dev/null 2>&1; then
+	echo "Not inside a git repository: $PWD"
+	read -rsn1 -p "Press any key to close"
+	exit 1
+fi
+
+# handle <tab> branch <tab> open marker, main worktree excluded.
+worktrees=$(
+	workmux list --json |
+		jq -r '.[] | select(.is_main | not)
+			| [.handle, .branch, (if .is_open then "● open" else "" end)] | @tsv'
+)
+
+if [ -z "$worktrees" ]; then
+	echo "No workmux worktrees in this repository."
+	read -rsn1 -p "Press any key to close"
+	exit 0
+fi
+
+handle=$(
+	column -t -s $'\t' <<<"$worktrees" |
+		fzf --border-label ' open workmux worktree ' --prompt '  ' |
+		awk '{print $1}'
+) || exit 0
+
+[ -n "$handle" ] || exit 0
+
+if ! workmux open "$handle"; then
+	read -rsn1 -p "Press any key to close"
+	exit 1
+fi
