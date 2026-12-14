@@ -19,6 +19,13 @@ it. Useful for working out whether something is safe to uninstall:
 brew-why
 ```
 
+### `workmux-remote-branch`
+
+Fetches all remotes, lets you pick a remote branch with fzf (most recently
+updated first, with a log preview) and checks it out in a new
+[workmux](https://github.com/raine/workmux) worktree via `workmux add`. Bound to
+`prefix w r` in [tmux](../tmux/.config/tmux/README.md).
+
 ### `workspace-init.sh`
 
 Launches the applications that make up a working session: Google Chrome, Slack,
