@@ -20,7 +20,6 @@ General:
 Notes:
 
 - `notes`: Navigate to the notes directory and pick a note to edit with `zk`.
-- `daily`: Create or open today's journal note using `zk daily`.
 
 Listing files:
 

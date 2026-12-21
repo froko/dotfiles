@@ -23,8 +23,7 @@ All notes have a tag list in their frontmatter.
 - `zk add My first Note`: Adds a new note with the title "My first Note".
 - `zk area My area`: Adds a new area note with the title "My area".
 - `zk project My project`: Adds a new project note with the title "My project".
-- `zk daily`: Creates or opens today's note in the `journal` directory. Also
-  available as the `daily` shell alias.
+- `zk daily`: Creates or opens today's note in the `journal` directory.
 
 ### List notes
 
