@@ -27,6 +27,9 @@ ln -s nvim/.config/nvim ~/.config/nvim
 ln -s presenterm/.config/presenterm ~/.config/presenterm
 ln -s tmux/.config/tmux ~/.config/tmux
 ln -s vim/.vimrc ~/.vimrc
+mkdir -p ~/.w3m
+ln -s ~/dotfiles/w3m/.w3m/config ~/.w3m/config
+ln -s ~/dotfiles/w3m/.w3m/keymap ~/.w3m/keymap
 ln -s yazi/.config/yazi ~/.config/yazi
 ln -s zk/.config/zk ~/.config/zk
 ln -s zsh/.zshrc ~/.zshrc
@@ -39,7 +42,7 @@ the symlinks:
 
 ```bash
 cd ~/dotfiles
-stow aerospace bat bin hunk just newsboat nvim presenterm tmux vim yazi zk zsh
+stow aerospace bat bin hunk just newsboat nvim presenterm tmux vim w3m yazi zk zsh
 stow wezterm zed
 ```
 
@@ -62,6 +65,7 @@ directories:
 - [presenterm](presenterm/.config/presenterm/README.md)
 - [tmux](tmux/.config/tmux/README.md)
 - [vim](vim/README.md)
+- [w3m](w3m/README.md)
 - [yazi](yazi/.config/yazi/README.md)
 - [zk](zk/.config/zk/README.md)
 - [zsh](zsh/README.md)

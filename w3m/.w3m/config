@@ -1,0 +1,29 @@
+# Colors (Catppuccin Macchiato)
+# w3m only accepts the eight named ANSI colors, so the actual shades come from
+# the terminal palette.
+color 1
+basic_color terminal
+bg_color terminal
+anchor_color blue
+visited_anchor 1
+visited_color magenta
+image_color cyan
+form_color green
+mark_color yellow
+active_style 1
+active_color red
+
+# Images (needs a w3m build with image support, protocol 3 = OSC 1337)
+display_image 1
+auto_image 1
+inline_img_protocol 3
+ext_image_viewer 0
+
+# Search
+ignorecase_search 1
+smartcase_search 1
+wrap_search 1
+
+# Misc
+vi_prec_num 1
+extbrowser open

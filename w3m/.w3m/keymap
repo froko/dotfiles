@@ -1,0 +1,20 @@
+# Scrolling
+keymap C-d NEXT_HALF_PAGE
+keymap C-u PREV_HALF_PAGE
+keymap C-f NEXT_PAGE
+keymap C-b PREV_PAGE
+keymap C-e UP
+keymap C-y DOWN
+
+# Navigation
+keymap o GOTO
+keymap O TAB_GOTO
+keymap r RELOAD
+keymap C-o OPTIONS
+
+# Tabs
+keymap t NEW_TAB
+keymap d CLOSE_TAB
+
+# Quit
+keymap q EXIT

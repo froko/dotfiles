@@ -29,7 +29,7 @@ In addition, there are a few other resources required by the applications above:
 - [pure prompt](https://github.com/sindresorhus/pure) required by zsh
 - [vim-plug](https://github.com/junegunn/vim-plug) required by vim
 - [tpm](https://github.com/tmux-plugins/tpm) required by tmux
-- [w3m](https://w3m.sourceforge.net/) required by newsboat
+- [w3m](https://w3m.sourceforge.net/) required by newsboat (also configured here)
 - [fd](https://github.com/sharkdp/fd) required by neovim and the zsh `fzf`
   integration
 - [ripgrep](https://github.com/BurntSushi/ripgrep) required by neovim and the
