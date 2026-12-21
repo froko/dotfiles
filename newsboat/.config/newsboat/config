@@ -1,0 +1,82 @@
+# ==========================================
+# GENERAL SETTINGS
+# ==========================================
+browser "w3m %u"
+auto-reload yes
+# Counterintuitive: in newsboat 2.45, date-asc lists the newest articles first
+article-sort-order date-asc
+cleanup-on-quit yes
+# Show the category (first tag) of each feed and group feeds by it
+feedlist-format "%4i %n %11u %-6T %t"
+feed-sort-order firsttag
+
+# ==========================================
+# VIM KEYBINDINGS
+# ==========================================
+# Unbind default keys to avoid collisions
+unbind-key j
+unbind-key k
+unbind-key h
+unbind-key l
+unbind-key d
+unbind-key u
+
+# Directional navigation (Feedlist, Articlelist, Article view, Help)
+bind-key j down
+bind-key k up
+bind-key l open
+bind-key h quit
+
+# Page jumps
+# (Newsboat uses pagedown/pageup instead of halfpage commands)
+bind-key d pagedown
+bind-key u pageup
+
+# Item manipulation
+bind-key m toggle-article-read
+bind o everywhere set browser "w3m %u" ; open-in-browser -- "Open in w3m"
+bind O everywhere set browser "open %u" ; open-in-browser -- "Open in system browser"
+bind-key r reload
+bind-key R reload-all
+
+# Tag & search dialogs
+bind-key t set-tag
+bind-key / open-search
+
+# ==========================================
+# CATPPUCCIN MACCHIATO (256-COLOR MAPPING)
+# Base / Background:  default (inherits terminal background)
+# Surface1 (focus bg): color238 / color239 (~#494d64)
+# Mantle (bars bg):    color235 (~#1e2030)
+# Text (fg):           color254 (~#cad3f5)
+# Blue (unread fg):    color111 (~#8aadf4)
+# Peach (focus unread):color216 (~#f5a97f)
+# Mauve (accent):      color183 (~#c6a0f6)
+# Teal:                color116 (~#8bd5ca)
+# Subtext / Muted:     color146 (~#a5adcb)
+# ==========================================
+
+# Lists
+color listnormal          color254  default
+color listnormal_unread   color111  default  bold
+color listfocus           color254  color239 bold
+color listfocus_unread    color216  color239 bold
+
+# Status / info bars
+color info                color146  color235
+color title               color183  color235 bold
+
+# Article view
+color article             color254  default
+
+# Article body highlights
+highlight article "^(Title):.*$"        color183  default  bold
+highlight article "^(Author):.*$"       color116  default
+highlight article "^(Date):.*$"         color146  default
+highlight article "^(Link):.*$"         color111  default  underline
+highlight article "^(Flags):.*$"        color216  default
+
+# Links and references
+highlight article "https?://[^ ]+"      color111  default  underline
+highlight article "^\>.*"               color244  default
+highlight article "\\[[0-9]+\\]"        color216  default  bold

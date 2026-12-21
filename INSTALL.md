@@ -13,6 +13,7 @@ applications:
 - [just](https://github.com/casey/just)
 - [lazygit](https://github.com/jesseduffield/lazygit)
 - [neovim](https://neovim.io/) — **0.12 or newer required**
+- [newsboat](https://newsboat.org/)
 - [`presenterm`](https://mfontanini.github.io/presenterm/)
 - [sesh](https://github.com/joshmedeski/sesh)
 - [stow](https://www.gnu.org/software/stow/)
@@ -28,6 +29,7 @@ In addition, there are a few other resources required by the applications above:
 - [pure prompt](https://github.com/sindresorhus/pure) required by zsh
 - [vim-plug](https://github.com/junegunn/vim-plug) required by vim
 - [tpm](https://github.com/tmux-plugins/tpm) required by tmux
+- [w3m](https://w3m.sourceforge.net/) required by newsboat
 - [fd](https://github.com/sharkdp/fd) required by neovim and the zsh `fzf`
   integration
 - [ripgrep](https://github.com/BurntSushi/ripgrep) required by neovim and the
@@ -128,7 +130,8 @@ repository if it is not already, then install:
 ```bash
 sudo apt update
 sudo apt install -y \
-  bat eza fd-find fzf git-delta just lazygit ripgrep stow tmux zoxide zsh \
+  bat eza fd-find fzf git-delta just lazygit newsboat ripgrep stow tmux w3m \
+  zoxide zsh \
   curl gcc git libicu-dev unzip
 ```
 
@@ -379,8 +382,8 @@ Neovim — comes straight from the official repositories:
 
 ```bash
 sudo pacman -Syu \
-  bat eza fd fzf git-delta just lazygit neovim presenterm ripgrep \
-  stow tmux yazi zoxide zk zsh \
+  bat eza fd fzf git-delta just lazygit neovim newsboat presenterm ripgrep \
+  stow tmux w3m yazi zoxide zk zsh \
   curl gcc git unzip
 ```
 

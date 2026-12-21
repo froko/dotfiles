@@ -166,6 +166,7 @@ alias w="workmux"
 alias lg="lazygit"
 alias dot="cd $DOTFILES && nvim"
 alias notes="cd $NOTES && zk edit -i"
+alias news="newsboat"
 
 alias l="eza --icons --git --long"
 alias ll="eza --icons --git --all --long"

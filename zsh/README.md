@@ -20,6 +20,7 @@ General:
 Notes:
 
 - `notes`: Navigate to the notes directory and pick a note to edit with `zk`.
+- `news`: Alias for `newsboat`, my RSS feed reader for the terminal.
 
 Listing files:
 

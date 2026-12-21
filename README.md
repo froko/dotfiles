@@ -22,6 +22,7 @@ ln -s bat/.config/bat ~/.config/bat
 ln -s bin/.bin ~/.bin
 ln -s hunk/.config/hunk ~/.config/hunk
 ln -s just/.config/just ~/.config/just
+ln -s newsboat/.config/newsboat ~/.config/newsboat
 ln -s nvim/.config/nvim ~/.config/nvim
 ln -s presenterm/.config/presenterm ~/.config/presenterm
 ln -s tmux/.config/tmux ~/.config/tmux
@@ -38,7 +39,7 @@ the symlinks:
 
 ```bash
 cd ~/dotfiles
-stow aerospace bat bin hunk just nvim presenterm tmux vim yazi zk zsh
+stow aerospace bat bin hunk just newsboat nvim presenterm tmux vim yazi zk zsh
 stow wezterm zed
 ```
 
@@ -56,6 +57,7 @@ directories:
 - [hunk](hunk/.config/hunk/README.md)
 - [jetbrains](jetbrains/README.md)
 - [just](just/.config/just/README.md)
+- [newsboat](newsboat/.config/newsboat/README.md)
 - [nvim](nvim/.config/nvim/README.md)
 - [presenterm](presenterm/.config/presenterm/README.md)
 - [tmux](tmux/.config/tmux/README.md)
