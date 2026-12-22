@@ -1,12 +1,14 @@
 # newsboat
 
 [newsboat](https://newsboat.org/) is an RSS/Atom feed reader for the terminal.
-The configuration in this dotfiles repository consists of two files:
+The configuration in this dotfiles repository consists of three files:
 
 - `config`: General settings, vim-style key bindings and the
   `Catppuccin Macchiato` color theme (mapped to the 256-color palette).
 - `urls`: The list of subscribed feeds, tagged with the categories `news` (Swiss
   and international news) and `tech` (the Nx and Angular blogs).
+- `bookmark.sh`: The bookmark command, which appends bookmarks to the zk note
+  `~/notes/*-bookmarks.md`.
 
 Start it with the `news` shell alias (see the [zsh](../../../zsh/README.md)
 documentation). Articles are opened in [w3m](https://w3m.sourceforge.net/), so
@@ -31,6 +33,7 @@ Actions:
 - `O`: Open the article link in the system browser.
 - `t`: Select a category (tag) to filter the feed list by.
 - `/`: Open the search dialog.
+- `Ctrl+B`: Bookmark the selected article.
 
 ## Notes
 
@@ -45,3 +48,6 @@ Actions:
   `Ctrl+T` to clear the filter.
 - The feed list shows the category of each feed in its own column
   (`feedlist-format`) and groups the feeds by it (`feed-sort-order firsttag`).
+- Bookmarks are added without a prompt (`bookmark-autopilot yes`) as a line
+  `- [Title](url) (Feed, Date)` at the end of the single `*-bookmarks.md` note
+  in `~/notes`. Set `NEWSBOAT_BOOKMARKS_FILE` to write to a different file.

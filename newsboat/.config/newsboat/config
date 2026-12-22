@@ -10,6 +10,10 @@ cleanup-on-quit yes
 feedlist-format "%4i %n %11u %-6T %t"
 feed-sort-order firsttag
 
+# Bookmarks (^B) go to the zk bookmarks note in ~/notes
+bookmark-cmd "~/.config/newsboat/bookmark.sh"
+bookmark-autopilot yes
+
 # ==========================================
 # VIM KEYBINDINGS
 # ==========================================
