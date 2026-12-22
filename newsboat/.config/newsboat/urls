@@ -1,10 +1,13 @@
-https://www.srf.ch/news/bnf/rss/1646 "~SRF News (Alle)" news
-https://www.srf.ch/news/bnf/rss/1890 "~SRF Schweiz" news
-https://www.srf.ch/news/bnf/rss/1922 "~SRF International" news
-https://www.srf.ch/news/bnf/rss/1926 "~SRF Wirtschaft" news
+https://www.srf.ch/news/bnf/rss/1646 "~SRF News (Alle)" "news"
+https://www.srf.ch/news/bnf/rss/1890 "~SRF Schweiz" "news"
+https://www.srf.ch/news/bnf/rss/1922 "~SRF International" "news"
+https://www.srf.ch/news/bnf/rss/1926 "~SRF Wirtschaft" "news"
+https://cdn.prod.swi-services.ch/rss/ger/rssxml/top-news/rss "~swissinfo.ch" "news"
+https://feeds.bbci.co.uk/news/world/rss.xml "~BBC News World" "news"
 
-https://cdn.prod.swi-services.ch/rss/ger/rssxml/top-news/rss "~swissinfo.ch" news
-https://feeds.bbci.co.uk/news/world/rss.xml "~BBC News World" news
-
-https://nx.dev/blog/rss.xml "~Nx Blog" tech
-https://blog.angular.dev/feed "~Angular Blog" tech
+https://nx.dev/blog/rss.xml "~Nx Blog" "tech"
+https://blog.angular.dev/feed "~Angular Blog" "tech"
+https://svelte.dev/blog/rss.xml "~Svelte Blog" "tech"
+https://vite.dev/blog.rss "~Vite Blog" "tech"
+https://voidzero.dev/feed.xml "~VoidZero Blog" "tech"
+https://javascriptweekly.com/rss "~JavaScript Weekly" "tech"
