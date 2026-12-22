@@ -6,7 +6,8 @@ The configuration in this dotfiles repository consists of three files:
 - `config`: General settings, vim-style key bindings and the
   `Catppuccin Macchiato` color theme (mapped to the 256-color palette).
 - `urls`: The list of subscribed feeds, tagged with the categories `news` (Swiss
-  and international news) and `tech` (the Nx and Angular blogs).
+  and international news) and `tech` (frontend tooling blogs and JavaScript
+  Weekly).
 - `bookmark.sh`: The bookmark command, which appends bookmarks to the zk note
   `~/notes/*-bookmarks.md`.
 
@@ -42,8 +43,8 @@ Actions:
 - In newsboat 2.45, `article-sort-order date-asc` lists the newest articles
   first, which is the intended order.
 - To add a feed, append a line to the `urls` file with the feed URL, an optional
-  title prefixed with `~` in quotes and a category tag, for example
-  `https://example.com/feed "~Example" tech`.
+  title prefixed with `~` in quotes and a category tag in quotes, for example
+  `https://example.com/feed "~Example" "tech"`.
 - Press `t` in the feed list to show only the `news` or `tech` feeds, and
   `Ctrl+T` to clear the filter.
 - The feed list shows the category of each feed in its own column
