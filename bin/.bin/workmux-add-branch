@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
-# Pick a remote branch with fzf and check it out in a new workmux worktree.
+# Pick a local or remote branch with fzf and check it out in a new workmux
+# worktree. Branches that already have a worktree are left out (use
+# workmux-open-worktree for those), and a remote branch is hidden when a local
+# branch of the same name exists.
 # Run from inside a git repository (the tmux binding passes the pane's path).
 
 set -euo pipefail
@@ -14,19 +17,54 @@ fi
 echo "Fetching remotes..."
 git fetch --all --prune --quiet
 
-# Most recently updated first; skip the symbolic <remote>/HEAD refs.
+# Branches already checked out in a worktree.
+worktree_branches=$(git worktree list --porcelain | sed -n 's|^branch refs/heads/||p')
+
+# Most recently updated first.
+refs=$(
+	git for-each-ref --sort=-committerdate refs/heads refs/remotes \
+		--format='%(refname)%09%(refname:short)%09%(committerdate:relative)%09%(authorname)'
+)
+
+candidates=$(
+	WT="$worktree_branches" awk -F'\t' '
+		BEGIN { split(ENVIRON["WT"], w, "\n"); for (i in w) if (w[i] != "") inwt[w[i]] = 1 }
+		$1 ~ /^refs\/heads\// {
+			n++; kind[n] = "local"; ref[n] = $2; name[n] = $2
+			date[n] = $3; author[n] = $4; haslocal[$2] = 1; next
+		}
+		$1 ~ /^refs\/remotes\// {
+			if ($2 !~ /\// || $2 ~ /\/HEAD$/) next   # symbolic <remote>/HEAD
+			n++; kind[n] = "remote"; ref[n] = $2; name[n] = substr($2, index($2, "/") + 1)
+			date[n] = $3; author[n] = $4
+		}
+		END {
+			for (i = 1; i <= n; i++) {
+				if (name[i] in inwt) continue
+				if (kind[i] == "remote" && name[i] in haslocal) continue
+				printf "%s\t%s\t%s\t%s\n", ref[i], kind[i], date[i], author[i]
+			}
+		}
+	' <<<"$refs"
+)
+
+if [ -z "$candidates" ]; then
+	echo "No branches without a worktree."
+	read -rsn1 -p "Press any key to close"
+	exit 0
+fi
+
 branch=$(
-	git for-each-ref --sort=-committerdate refs/remotes \
-		--format='%(refname:short)%09%(committerdate:relative)%09%(authorname)' |
-		awk -F'\t' '$1 ~ /\// && $1 !~ /\/HEAD$/' |
-		column -t -s $'\t' |
-		fzf --no-sort --border-label ' remote branch → workmux ' --prompt '  ' \
+	column -t -s $'\t' <<<"$candidates" |
+		fzf --no-sort --border-label ' branch → workmux worktree ' --prompt '  ' \
 			--preview 'git log --oneline --color=always -20 {1}' |
 		awk '{print $1}'
 ) || exit 0
 
 [ -n "$branch" ] || exit 0
 
+# A local branch name is used as-is; a remote ref (origin/foo) makes workmux
+# fetch it and create the local branch "foo".
 if ! workmux add --open-if-exists "$branch"; then
 	read -rsn1 -p "Press any key to close"
 	exit 1

@@ -19,12 +19,14 @@ it. Useful for working out whether something is safe to uninstall:
 brew-why
 ```
 
-### `workmux-remote-branch`
+### `workmux-add-branch`
 
-Fetches all remotes, lets you pick a remote branch with fzf (most recently
-updated first, with a log preview) and checks it out in a new
-[workmux](https://github.com/raine/workmux) worktree via `workmux add`. Bound to
-`prefix R` in [tmux](../tmux/.config/tmux/README.md).
+Fetches all remotes, lets you pick a local or remote branch with fzf (most
+recently updated first, with a log preview) and checks it out in a new
+[workmux](https://github.com/raine/workmux) worktree via `workmux add`.
+Branches that already have a worktree are left out, and a remote branch is
+hidden when a local branch of the same name exists. Bound to `prefix B` in
+[tmux](../tmux/.config/tmux/README.md).
 
 ### `workmux-open-worktree`
 

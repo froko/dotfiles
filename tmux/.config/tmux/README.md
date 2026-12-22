@@ -42,7 +42,7 @@ default prefix key:
 - `G`: Display a popup with lazygit.
 - `w`: Toggle the workmux agent sidebar.
 - `W`: Display a popup with the workmux dashboard (Enter jumps to the selected agent).
-- `R`: Pick a remote branch in a popup and check it out in a new workmux worktree.
+- `B`: Pick a local or remote branch in a popup and check it out in a new workmux worktree.
 - `O`: Pick an existing workmux worktree in a popup and open it.
 - `T`: Open another tmux session using fzf.
 - `I`: Install plugins.
