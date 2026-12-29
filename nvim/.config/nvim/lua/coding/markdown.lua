@@ -5,10 +5,22 @@
 
 -- ── Plugin declarations ──────────────────────────────────────────────
 
+-- markdown-preview matches &filetype exactly, so the compound mdx filetype must
+-- be listed. Set before vim.pack.add, which sources the plugin immediately.
+vim.g.mkdp_filetypes = { 'markdown', 'markdown.mdx' }
+
 vim.pack.add({
   'https://github.com/MeanderingProgrammer/render-markdown.nvim', -- in-editor rendering
   'https://github.com/iamcco/markdown-preview.nvim', -- browser preview (:MarkdownPreview)
 })
+
+-- ── Filetype ─────────────────────────────────────────────────────────
+-- Neovim has no built-in .mdx detection. `markdown.mdx` is the compound
+-- filetype marksman expects; conform, nvim-lint and render-markdown match
+-- each dot-separated part, so they pick up the `markdown` config.
+
+vim.filetype.add({ extension = { mdx = 'markdown.mdx' } })
+vim.treesitter.language.register('markdown', 'markdown.mdx')
 
 -- ── Tooling ──────────────────────────────────────────────────────────
 
