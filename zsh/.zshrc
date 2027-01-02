@@ -5,9 +5,10 @@ set -o vi
 export VISUAL=nvim
 export EDITOR=nvim
 export BAT_THEME="Catppuccin Macchiato"
+export DIFFBANDIT_CONNECTOR_RENDERER=cells
 export DOTFILES="$HOME/dotfiles"
 export NOTES="$HOME/notes"
-export PRESENTERM_CONFIG_FILE="$HOME/.config/presenterm/config.yaml"
+export XDG_CONFIG_HOME="$HOME/.config"
 export PATH="$HOME/.bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -162,8 +163,9 @@ alias reload='RELOAD=1 source ~/.zshrc'
 alias c="clear"
 alias t='sesh connect $(sesh list | fzf)'
 alias v="nvim"
-alias w="workmux"
+alias wm="workmux"
 alias lg="lazygit"
+alias db="diffbandit"
 alias dot="cd $DOTFILES && nvim"
 alias notes="cd $NOTES && zk edit -i"
 alias news="newsboat"
