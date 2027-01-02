@@ -22,6 +22,8 @@ ln -s bat/.config/bat ~/.config/bat
 ln -s bin/.bin ~/.bin
 ln -s hunk/.config/hunk ~/.config/hunk
 ln -s just/.config/just ~/.config/just
+mkdir -p ~/.config/lazygit
+ln -s ~/dotfiles/lazygit/.config/lazygit/config.yml ~/.config/lazygit/config.yml
 ln -s newsboat/.config/newsboat ~/.config/newsboat
 ln -s nvim/.config/nvim ~/.config/nvim
 ln -s presenterm/.config/presenterm ~/.config/presenterm
@@ -42,7 +44,7 @@ the symlinks:
 
 ```bash
 cd ~/dotfiles
-stow aerospace bat bin hunk just newsboat nvim presenterm tmux vim w3m yazi zk zsh
+stow aerospace bat bin hunk just lazygit newsboat nvim presenterm tmux vim w3m yazi zk zsh
 stow wezterm zed
 ```
 
@@ -60,6 +62,7 @@ directories:
 - [hunk](hunk/.config/hunk/README.md)
 - [jetbrains](jetbrains/README.md)
 - [just](just/.config/just/README.md)
+- [lazygit](lazygit/.config/lazygit/README.md)
 - [newsboat](newsboat/.config/newsboat/README.md)
 - [nvim](nvim/.config/nvim/README.md)
 - [presenterm](presenterm/.config/presenterm/README.md)

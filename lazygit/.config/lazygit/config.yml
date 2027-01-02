@@ -1,0 +1,32 @@
+git:
+  diffRenderers:
+    # stdin filter — compact side-by-side ribbon layout
+    - type: stdinFilter
+      name: diffbandit
+      colorArg: never
+      command: diffbandit pager --{{colorScheme}} --width={{width}}
+    # optional: full-file ext-diff (lockfile Smart Diff, image diffs)
+    - type: extDiff
+      name: diffbandit ext-diff
+      command: diffbandit ext-diff --{{colorScheme}} --width={{width}} --context={{diffContext}}   
+gui:
+  theme:
+    activeBorderColor:
+      - '#89b4fa'
+      - bold
+    inactiveBorderColor:
+      - '#a6adc8'
+    optionsTextColor:
+      - '#89b4fa'
+    selectedLineBgColor:
+      - '#313244'
+    cherryPickedCommitBgColor:
+      - '#45475a'
+    cherryPickedCommitFgColor:
+      - '#89b4fa'
+    unstagedChangesColor:
+      - '#f38ba8'
+    defaultFgColor:
+      - '#cdd6f4'
+    searchingActiveBorderColor:
+      - '#f9e2af'   
